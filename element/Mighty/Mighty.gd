@@ -63,3 +63,9 @@ func update_facing() -> void:
 
 func _on_mighty_colision_area_entered(area: Area2D) -> void:
 	print(area.owner.name) # Replace with function body.
+
+
+func receive_homing_attack(attacker_position: Vector2) -> void:
+	var direction := signf(global_position.x - attacker_position.x)
+	velocity = Vector2(220.0 * direction, -260.0)
+	$StateMachineEnemy.change_to("Air")

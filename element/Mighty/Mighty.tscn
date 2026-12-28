@@ -481,7 +481,7 @@ animations = [{
 radius = 12.0
 height = 38.0
 
-[node name="Mighty" type="CharacterBody2D" unique_id=968011770]
+[node name="Mighty" type="CharacterBody2D" unique_id=968011770 groups=["homing_attack_targets"]]
 script = ExtResource("1_2uvoe")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=90892675]

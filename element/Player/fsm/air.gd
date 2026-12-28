@@ -6,6 +6,7 @@ extends StatePlayer
 func enter(_msg: Dictionary={}):
 	$"../../debugdata/VBox/Label3".set_text(name)
 	if _msg.has("do_jump"):
+		coyoteTimer.stop()
 		player.velocity.y = player.JUMP_VELOCITY
 	elif not _msg.has("no_coyote"):
 		coyoteTimer.start()
@@ -13,8 +14,7 @@ func enter(_msg: Dictionary={}):
 
 func inner_physics_process(_delta: float) -> void:
 	
-	# В прыжке «вниз» — рывок в воздухе (один раз за прыжок).
-	if not player.air_dash_used and Input.is_action_just_pressed("ui_down"):
+	if not player.air_dash_used and coyoteTimer.is_stopped() and Input.is_action_just_pressed("air_dash"):
 		state_machine.change_to("AirDash")
 		return
 
